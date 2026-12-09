@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DAYTON ROOF & REMODELING — redesign concept
+   Palette: slate-black ink, cool paper, oxblood accent, deep slate.
+   Type: Fraunces (editorial display) + Libre Franklin (body/UI).
+   Single committed light theme.
+   ============================================================ */
+
+@layer base {
+  :root {
+    --line: rgba(22, 24, 27, 0.14);
+    --line-soft: rgba(22, 24, 27, 0.08);
+    --line-dark: rgba(246, 242, 236, 0.16);
+    --gutter: clamp(18px, 5vw, 56px);
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    /* Contain fixed/off-canvas descendants (e.g. the slide-in mobile menu at
+       translate-x-full) so they never add horizontal scroll. `clip` does not
+       create a scroll container, so position: sticky still works. */
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-paper text-ink font-body;
+    font-size: clamp(1rem, 0.97rem + 0.15vw, 1.09rem);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display font-medium;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid #8e2a22;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  /* layout shell */
+  .shell {
+    @apply mx-auto w-full max-w-shell;
+    padding-inline: var(--gutter);
+  }
+
+  .section {
+    padding-block: clamp(64px, 9vw, 120px);
+  }
+
+  /* eyebrow / section label */
+  .eyebrow {
+    @apply inline-flex items-center gap-[0.7em] text-f1 font-semibold uppercase text-brick;
+    letter-spacing: 0.18em;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 26px;
+    height: 1.5px;
+    @apply bg-brick inline-block;
+  }
+  .eyebrow-light { @apply text-brick-ink; }
+  .eyebrow-light::before { @apply bg-brick-ink; }
+  .eyebrow-rose { @apply text-brick-soft; }
+  .eyebrow-rose::before { @apply bg-brick-soft; }
+
+  /* photo frame with graceful duotone fallback */
+  .ph {
+    @apply relative overflow-hidden isolate;
+    background: linear-gradient(135deg, #2c353e 0%, #39434d 45%, #4a555f 100%);
+  }
+  .ph::after {
+    content: "";
+    @apply absolute inset-0 z-[1] pointer-events-none;
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.04) 0 2px,
+      transparent 2px 9px
+    );
+  }
+  .ph > img {
+    @apply relative z-[2] h-full w-full object-cover;
+    transition: opacity 0.5s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .ph.is-failed > img { opacity: 0; }
+
+  /* link with arrow */
+  .linkarrow {
+    @apply inline-flex items-center gap-[0.5em] text-f1 font-semibold uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 1.5px solid transparent;
+    padding-bottom: 3px;
+    transition: border-color 0.18s ease;
+  }
+  .linkarrow:hover { border-color: currentColor; }
+  .linkarrow svg { transition: transform 0.18s ease; }
+  .linkarrow:hover svg { transform: translateX(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph > img { transition: none; }
+}
